@@ -255,6 +255,8 @@ Common patterns:
 </c:choose>
 ```
 
+> **Note:** The current `TopicServlet` redirects after a successful add/edit — so the success branch doesn't trigger yet. We include it for two reasons: (1) it demonstrates multi-branch `<c:choose>` properly (one branch would just be a verbose `<c:if>`), and (2) Week 7+ may add flash messages or change to forward instead of redirect, making this branch active.
+
 ### `<c:set>` — Storing Variables
 
 Store intermediate values for reuse:
