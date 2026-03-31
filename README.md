@@ -121,7 +121,7 @@ learning-logs-web-jsp-jstl-tutorial/
 ├── sql/
 │   ├── learninglog.sql                        Database schema (users + topics + entries)
 │   └── seed.sql                               Sample data (testuser with BCrypt hash)
-├── references/                                Security guides from Week 5
+├── references/                                EL, JSTL, and error page guides
 ├── src/main/
 │   ├── java/com/learninglogs/
 │   │   ├── controller/
@@ -153,7 +153,8 @@ learning-logs-web-jsp-jstl-tutorial/
 │       │   │   ├── topic-add.css              Provided
 │       │   │   ├── entry-list.css             Provided
 │       │   │   ├── entry-add.css              Provided
-│       │   │   └── auth.css                   Provided
+│       │   │   ├── auth.css                   Provided
+│       │   │   └── error.css                  Provided (error page styles)
 │       │   ├── images/book.png                Provided
 │       │   └── js/                            Empty (future use)
 │       └── WEB-INF/
@@ -191,7 +192,7 @@ learning-logs-web-jsp-jstl-tutorial/
 
 | # | Title | What You Build |
 |---|-------|---------------|
-| 7 | Custom 404 Page | `error404.jsp` — styled page with "Go to Topics" link |
+| 7 | Custom 404 Page | `error404.jsp` — page with error.css and "Go to Topics" link |
 | 8 | Error Page Config | `<error-page>` block in web.xml mapping 404 to `/error404.jsp` |
 
 ---
@@ -387,7 +388,7 @@ mvn clean package cargo:run
 - [ ] **TODO 6** — topic-add-edit.jsp: Use `<c:out>` with `default` attribute in form input value
 
 ### Error Handling
-- [ ] **TODO 7** — error404.jsp: Create custom 404 page with inline styles and "Go to Topics" link
+- [ ] **TODO 7** — error404.jsp: Create custom 404 page linking error.css with "Go to Topics" link
 - [ ] **TODO 8** — web.xml: Add `<error-page>` mapping 404 to `/error404.jsp`
 
 ### Final Checks
