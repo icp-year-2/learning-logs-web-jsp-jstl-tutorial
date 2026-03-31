@@ -368,12 +368,19 @@ mvn clean package cargo:run
 | 2 | Topic list shows count in navbar | "Topic Lists (5)" or similar |
 | 3 | Create topic with `<script>alert('xss')</script>` as name | Stored in DB, displayed as escaped text (not executed) |
 | 4 | Edit topic — form shows pre-filled name escaped | No XSS in form input value |
-| 5 | Submit invalid topic (empty name) | Red error message displayed via c:choose |
-| 6 | Visit `/learning-logs/nonexistent` | Custom 404 page (not Tomcat default) |
-| 7 | Click "Go to Topics" on 404 page | Navigates to topic list |
-| 8 | All existing topic CRUD still works | Add, edit, delete, search — unaffected |
-| 9 | All existing entry CRUD still works | Add, edit, delete, search — unaffected |
-| 10 | Login and register still work | Unaffected by view-layer changes |
+| 5 | Click the XSS topic to view its entries | **Alert popup appears!** (see note below) |
+| 6 | Submit invalid topic (empty name) | Red error message displayed via c:choose |
+| 7 | Visit `/learning-logs/nonexistent` | Custom 404 page (not Tomcat default) |
+| 8 | Click "Go to Topics" on 404 page | Navigates to topic list |
+| 9 | All existing topic CRUD still works | Add, edit, delete, search — unaffected |
+| 10 | All existing entry CRUD still works | Add, edit, delete, search — unaffected |
+| 11 | Login and register still work | Unaffected by view-layer changes |
+
+> **Test 5 — Why does the XSS attack work on the entry page?**
+>
+> The topic list page is safe because you added `<c:out>` (TODO 4). But the entry list page (`entry-list.jsp`) still uses raw `${topic.name}` to display the topic title. When you click the XSS topic, the entry page renders `<script>alert('xss')</script>` as **actual HTML** — and the browser executes it.
+>
+> This is a powerful demonstration of why `<c:out>` matters: **the same data is safe on one page and dangerous on another**, depending on how it's output. You fixed the topic pages in this tutorial — you'll fix the entry pages in the **Workshop**.
 
 ---
 
