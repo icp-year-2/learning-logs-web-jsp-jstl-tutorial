@@ -25,6 +25,10 @@
      for the "Go to Topics" link. This ensures the link works regardless
      of the app's deployment context path.
 
+     The CSS for this page is in static/css/error.css — a separate
+     stylesheet because this page uses a different layout than the
+     main app pages (no header/navbar/footer).
+
      The complete code:
 
        <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -34,45 +38,7 @@
            <meta charset="UTF-8" />
            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
            <title>404 - Page Not Found</title>
-           <style>
-             body {
-               margin: 0;
-               padding: 0;
-               display: flex;
-               justify-content: center;
-               height: 100vh;
-               background-color: #f4f4f4;
-               font-family: Arial, sans-serif;
-               color: #333;
-             }
-             .container {
-               text-align: center;
-               margin-top: 120px;
-             }
-             h1 {
-               font-size: 120px;
-               color: #e74c3c;
-               line-height: 1;
-               margin: 0;
-             }
-             h2 {
-               font-size: 24px;
-               margin: 10px 0 20px;
-             }
-             .btn {
-               display: inline-block;
-               margin: 12px auto;
-               padding: 12px 24px;
-               background-color: #222;
-               color: white;
-               border: 1px solid black;
-               text-decoration: none;
-               border-radius: 5px;
-             }
-             .btn:hover {
-               background-color: black;
-             }
-           </style>
+           <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/error.css" />
          </head>
          <body>
            <div class="container">
