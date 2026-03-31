@@ -112,18 +112,9 @@
                    </c:when>
                  </c:choose>
                ============================================================ --%>
-          <c:choose>
-            <c:when test="${not empty error}">
-              <p style="color: red; text-align: center; padding: 5px;">
-                <c:out value="${error}" />
-              </p>
-            </c:when>
-            <c:when test="${not empty success}">
-              <p style="color: green; text-align: center; padding: 5px;">
-                <c:out value="${success}" />
-              </p>
-            </c:when>
-          </c:choose>
+          <c:if test="${not empty error}">
+            <p style="color: red; text-align: center; padding: 5px;">${error}</p>
+          </c:if>
           <%-- ============================================================
                TODO 6: Use c:out for Pre-filled Form Values
                ============================================================
@@ -170,7 +161,7 @@
             <div class="topicItem">
               <label for="topic">Topic: </label>
               <input type="text" placeholder="Topic Name" name="topic"
-                     id="topic" value="<c:out value='${topic.name}' default='' />" />
+                     id="topic" value="${empty topic ? '' : topic.name}" />
             </div>
             <div class="submit">
               <button type="submit">Save</button>

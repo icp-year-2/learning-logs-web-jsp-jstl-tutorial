@@ -27,7 +27,6 @@
      ============================================================ --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -90,7 +89,7 @@
       <nav class="navbar">
         <ul>
           <li></li>
-          <li><p>Topic Lists (${topics.size()})</p></li>
+          <li><p>Topic Lists</p></li>
           <li><a href="${pageContext.request.contextPath}/topic?action=new">+New Topic</a></li>
         </ul>
       </nav>
@@ -184,10 +183,7 @@
                  ============================================================ --%>
             <c:forEach var="topic" items="${topics}" varStatus="status">
               <li class="topicItem">
-                <a class="topic" href="${pageContext.request.contextPath}/entry?topicid=${topic.id}">${status.count}. <c:out value="${topic.name}" /></a>
-                <span class="date">
-                  <fmt:formatDate value="${topic.createdAt}" pattern="MMM d, yyyy" />
-                </span>
+                <a class="topic" href="${pageContext.request.contextPath}/entry?topicid=${topic.id}">${status.count}. ${topic.name}</a>
                 <a class="edit" href="${pageContext.request.contextPath}/topic?action=edit&topicid=${topic.id}">Edit</a>
                 <form action="${pageContext.request.contextPath}/topic" method="post">
                   <input type="hidden" name="action" value="delete" />
